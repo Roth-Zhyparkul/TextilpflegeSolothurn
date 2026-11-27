@@ -266,6 +266,40 @@ a:hover,a:focus-visible{text-decoration:underline;}
 .status--open .status__dot{background:var(--color-success);}
 .status--closed .status__dot{background:var(--color-danger);}
 
+/* 8b. Feiertags- / Betriebsferien-Hinweise */
+.notice-bar{
+  background:var(--color-bg-alt);border-bottom:1px solid var(--color-border);font-size:.85rem;
+}
+.notice-bar__inner{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding-top:.6rem;padding-bottom:.6rem;text-align:center;flex-wrap:wrap;
+}
+.notice-bar__icon{
+  flex:none;width:16px;height:16px;color:var(--color-text-light);
+}
+.notice-bar__label{flex:none;font-weight:600;}
+/* Gemeinsame Datumsliste – identisch im Banner und im Öffnungszeiten-Block.
+   Punkt grün = geöffnet, rot = geschlossen; Datum fett in einheitlicher Textfarbe. */
+.closure-list{margin:0;padding:0;list-style:none;font-size:.9rem;}
+.closure-list li{position:relative;padding-left:1.15rem;margin:0 0 .3rem;}
+.closure-list li:last-child{margin-bottom:0;}
+.closure-list li::before{
+  content:"";position:absolute;left:0;top:.48em;width:9px;height:9px;border-radius:50%;
+  background:var(--color-text-light);
+}
+.closure-list li.is-open::before{background:var(--color-success);}
+.closure-list li.is-closed::before{background:var(--color-danger);}
+.closure-list strong{font-weight:600;color:var(--color-text);}
+/* Im Banner einzeilig nebeneinander statt untereinander */
+.closure-list--inline{display:flex;flex-wrap:wrap;gap:.2rem 1.15rem;justify-content:center;}
+.closure-list--inline li{margin:0;}
+.hours-notice{
+  margin:1.7rem 0 0;max-width:560px;background:#fff;
+  border:1px solid var(--color-border);border-left:4px solid var(--color-brand);
+  border-radius:var(--radius-m);padding:.95rem 1.1rem;box-shadow:var(--shadow-sm);
+}
+.hours-notice h3{font-size:.95rem;margin:0 0 .55rem;}
+
 /* 9. Gallery */
 .gallery{
   display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));

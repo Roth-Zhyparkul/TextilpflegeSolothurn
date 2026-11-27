@@ -1,5 +1,23 @@
+// Schliessungen (Feiertage / Betriebsferien) – zentrale Liste, Datum inklusive.
+// Neue Daten hier eintragen; abgelaufene Einträge und die zugehörigen
+// [data-closure-to]-Blöcke im HTML können einfach gelöscht werden.
+const CLOSURES = [
+  { from:'2026-12-24', to:'2026-12-26', label:'Feiertage' },
+  { from:'2026-12-31', to:'2027-01-03', label:'Feiertage' }
+];
+
+const pad = n => String(n).padStart(2, '0');
+const heute = new Date();
+const todayISO = `${heute.getFullYear()}-${pad(heute.getMonth() + 1)}-${pad(heute.getDate())}`;
+const activeClosure = CLOSURES.find(c => todayISO >= c.from && todayISO <= c.to);
+
+// Abgelaufene Hinweise entfernen. Läuft bewusst sofort (das Script ist "defer",
+// das HTML also bereits geparst) – so erscheint der Hinweis nie kurz aufblitzend.
+document.querySelectorAll('[data-closure-to]').forEach(el => {
+  if (todayISO > el.getAttribute('data-closure-to')) el.remove();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
-  const header = document.querySelector('.site-header');
 
   // Mobile navigation
   const navToggle = document.querySelector('.nav-toggle');
@@ -59,9 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let open = false;
-    (schedule[day]||[]).forEach(r => {
-      if (minutes >= r[0] && minutes <= r[1]) open = true;
-    });
+    if (!activeClosure) {
+      (schedule[day]||[]).forEach(r => {
+        if (minutes >= r[0] && minutes <= r[1]) open = true;
+      });
+    }
 
     table.querySelectorAll('tr[data-day]').forEach(tr => {
       if (Number(tr.getAttribute('data-day')) === day) {
@@ -72,7 +92,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (statusEl) {
       statusEl.classList.add(open ? 'status--open' : 'status--closed');
-      statusEl.querySelector('.status__text').textContent = open ? 'Jetzt geöffnet' : 'Geschlossen';
+      statusEl.querySelector('.status__text').textContent = activeClosure
+        ? `${activeClosure.label} – geschlossen`
+        : (open ? 'Jetzt geöffnet' : 'Geschlossen');
     }
   })();
 
